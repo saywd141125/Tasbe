@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الرقيّة الشرعية</title>
+<style>
+* { box-sizing:border-box; transition:0.3s; }
+body { margin:0; min-height:100vh; font-family:'Segoe UI',Tahoma,sans-serif; display:flex; justify-content:center; align-items:flex-start; padding-top:20px; }
+body.light { background: linear-gradient(135deg,#e0f7fa,#80deea); color:#000; }
+body.dark { background: linear-gradient(135deg,#0f2027,#203a43); color:#fff; }
+.card { background:#fff; width:95%; max-width:600px; padding:22px; border-radius:28px; box-shadow:0 25px 60px rgba(0,0,0,0.4); position:relative; }
+body.dark .card { background:#121212; color:#e0e0e0; }
+.top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.toggle { font-size:22px; cursor:pointer; }
+.controls { display:flex; gap:8px; margin-bottom:12px; }
+.controls button { flex:1; padding:10px; border-radius:12px; border:none; cursor:pointer; background:#2e7d32; color:#fff; font-size:14px; }
+.zekr-box { background: rgba(0,0,0,0.06); padding:14px; border-radius:18px; margin-top:12px; }
+body.dark .zekr-box { background: rgba(255,255,255,0.08); }
+.zekr-title { font-size:18px; font-weight:bold; margin-bottom:6px; }
+.zekr-text { font-size:16px; margin-bottom:6px; line-height:2; white-space: pre-wrap; }
+.action-buttons { display:flex; gap:6px; flex-wrap:wrap; }
+button.action-btn { padding:8px 12px; border-radius:12px; border:none; cursor:pointer; font-size:14px; }
+button.copy { background:#1976d2; color:#fff; }
+button.delete { background:#c62828; color:#fff; }
+</style>
+</head>
+<body class="light">
+
+<div class="card">
+
+  <div class="top">
+    <h2>🕌 الرقية الشرعية</h2>
+    <div class="toggle" onclick="toggleMode()">🌙</div>
+  </div>
+
+  <div class="controls">
+    <button onclick="changeFont(1)">A+</button>
+    <button onclick="changeFont(-1)">A-</button>
+  </div>
+
+  <div id="zekrList"></div>
+
+</div>
+
+<script>
+// الوضع الليلي
+let mode = localStorage.getItem("mode") || "light";
+document.body.className = mode;
+updateIcon();
+
+// التحكم بالخط
+let fontSize = parseInt(localStorage.getItem("fontSizeR")) || 16;
+document.documentElement.style.setProperty("--fontSize", fontSize + "px");
+function changeFont(val){
+    fontSize+=val; 
+    if(fontSize<14) fontSize=14; 
+    if(fontSize>28) fontSize=28; 
+    document.documentElement.style.setProperty("--fontSize",fontSize+"px"); 
+    localStorage.setItem("fontSizeR",fontSize); 
+}
+
+// الوضع الليلي
+function toggleMode(){ 
+    mode=mode==='light'?'dark':'light'; 
+    document.body.className=mode; 
+    localStorage.setItem("mode",mode); 
+    updateIcon(); 
+}
+function updateIcon(){ document.querySelector(".toggle").innerText = mode==='light'?'🌙':'☀️'; }
+
+// الرقية الشرعية كاملة
+let zekrData = [
+    { title:"آية الكرسي", text:`اللّهُ لا إِلَهَ إِلا هُوَ الْحَيُّ الْقَيُّومُ
+اللَّهُ لا تَأخُذُهُ سِنَةٌ وَلا نَوْمٌ ۚ لَهُ ما فِي السَّماواتِ وما فِي الأرضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ ما بَينَ أيديهم وما خَلْفَهُم ۖ ولا يُحِيطُونَ بِشَيْءٍ مِّن عِلْمِهِ إِلّا بِما شاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّماواتِ والأرضَ ۖ ولا يَؤودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ` },
+
+    { title:"المعوذات", text:`سورة الإخلاص كاملة: قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ
+سورة الفلق كاملة: قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، مِن شَرِّ مَا خَلَقَ، وَمِن شَرِّ غَاسِقٍ إِذَا وَوَقَبَ، وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ، وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ
+سورة الناس كاملة: قُلْ أَعُوذُ بِرَبِّ النَّاسِ، مَلِكِ النَّاسِ، إِلَٰهِ النَّاسِ، مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ، مِنَ الْجِنَّةِ وَالنَّاسِ` },
+
+    { title:"الدعاء العام", text:`بسمِ اللهِ أرقي نفسي، من كلِّ شيءٍ يُؤذيني، من شرِّ كلِّ نفسٍ أو عينِ حاسدٍ، اللهُ يشفيني، بسمِ اللهِ أرقي نفسي` },
+
+    { title:"رفع الوجع", text:`أعوذُ بكلماتِ اللهِ التامَّةِ، من غضبِه وعقابِه، وشرِّ عبادِه، ومن همزاتِ الشياطينِ وأن يحضرونِ` },
+
+    { title:"عند الألم", text:`ضع يدك على مكان الألم وقل: "باسم الله" 3 مرات، ثم قل: "أعوذُ باللهِ وقدرتِه من شرِّ ما أجِدُ وأُحاذِرُ" 7 مرات` },
+
+    { title:"طلب الشفاء", text:`اللهم ربَّ الناسِ، أذهبِ البأسَ، اشفِ أنت الشافي، لا شفاءَ إلا شفاؤُك، شفاءً لا يُغادرُ سقمًا` },
+
+    { title:"للتحصين", text:`بسمِ اللهِ الذي لا يضرُّ مع اسمِه شيءٌ في الأرضِ ولا في السماءِ وهو السميعُ العليمُ (3 مرات)` }
+];
+
+// عرض الأذكار
+function renderZekr(){
+    const box = document.getElementById("zekrList");
+    box.innerHTML="";
+    zekrData.forEach((z,i)=>{
+        const zBox=document.createElement("div");
+        zBox.className="zekr-box";
+
+        const zTitle=document.createElement("div");
+        zTitle.className="zekr-title";
+        zTitle.innerText=z.title;
+
+        const zText=document.createElement("div");
+        zText.className="zekr-text";
+        zText.style.fontSize=fontSize+"px";
+        zText.innerText=z.text;
+
+        const btnContainer = document.createElement("div");
+        btnContainer.className="action-buttons";
+
+        // زر نسخ
+        const copyBtn=document.createElement("button");
+        copyBtn.className="action-btn copy";
+        copyBtn.innerText="نسخ";
+        copyBtn.onclick=()=>{ 
+            navigator.clipboard.writeText(z.text); 
+            alert("تم نسخ الذكر"); 
+        };
+
+        // زر حذف
+        const delBtn=document.createElement("button");
+        delBtn.className="action-btn delete";
+        delBtn.innerText="حذف";
+        delBtn.onclick=()=>{
+            if(confirm("هل تريد حذف هذا الذكر؟")){
+                zekrData.splice(i,1);
+                renderZekr();
+            }
+        };
+
+        btnContainer.appendChild(copyBtn);
+        btnContainer.appendChild(delBtn);
+
+        zBox.appendChild(zTitle);
+        zBox.appendChild(zText);
+        zBox.appendChild(btnContainer);
+
+        box.appendChild(zBox);
+    });
+}
+
+window.onload = ()=>{
+    renderZekr();
+}
+</script>
+
+</body>
+</html>

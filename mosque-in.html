@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>دعاء دخول المسجد</title>
+<style>
+* { box-sizing:border-box; transition:0.3s; }
+body { margin:0; min-height:100vh; font-family:'Segoe UI',Tahoma,sans-serif; display:flex; justify-content:center; align-items:center; background:linear-gradient(135deg,#f0f4c3,#c5e1a5);}
+body.dark { background:linear-gradient(135deg,#0f2027,#203a43); color:#e0e0e0;}
+.card { background:#fff; width:95%; max-width:500px; padding:25px; border-radius:28px; box-shadow:0 25px 60px rgba(0,0,0,0.3); position:relative; }
+body.dark .card { background:#121212; color:#e0e0e0;}
+.top { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; }
+.top-buttons { display:flex; align-items:center; gap:10px; }
+button { cursor:pointer; border:none; border-radius:12px; padding:10px 16px; font-size:16px; background:#2e7d32; color:#fff; transition:0.2s; }
+button:hover { background:#1b5e20; }
+.toggle { font-size:22px; cursor:pointer; }
+.title { text-align:center; font-size:22px; font-weight:bold; margin-bottom:15px; }
+.dua-box { background: rgba(0,0,0,0.05); padding:20px; border-radius:18px; line-height:2; font-size: var(--fontSize,18px); white-space: pre-wrap; }
+body.dark .dua-box { background: rgba(255,255,255,0.07); }
+.controls { display:flex; gap:10px; justify-content:center; margin-top:15px; }
+</style>
+</head>
+<body class="light">
+
+<div class="card">
+  <div class="top">
+    <div class="top-buttons">
+      <button onclick="goBack()">⬅️ رجوع للقائمة</button>
+      <div class="toggle" onclick="toggleMode()">🌙</div>
+    </div>
+  </div>
+
+  <div class="title">دعاء دخول المسجد</div>
+
+  <div id="duaText" class="dua-box">
+    "اللّهُ أكبر، اللّهُ أكبر، اللّهُ أكبر.  
+    اللّهُم افتح لي أبواب رحمتك.  
+    اللّهُم اجعل لي في المسجد نوراً، وفي بيتي نوراً، وفي قلبي نوراً، وفي سمعي نوراً، وفي بصري نوراً، ومن فوقي ومن تحتي نوراً، ومن أمامي ومن خلفي نوراً، اللّهُم اجعل لي نوراً."  
+  </div>
+
+  <div class="controls">
+    <button onclick="changeFont(1)">A+</button>
+    <button onclick="changeFont(-1)">A-</button>
+  </div>
+</div>
+
+<script>
+// الوضع الليلي
+let mode = localStorage.getItem("mode") || "light";
+document.body.className = mode;
+updateIcon();
+function toggleMode(){ 
+    mode = mode==='light'?'dark':'light'; 
+    document.body.className = mode; 
+    localStorage.setItem("mode",mode); 
+    updateIcon(); 
+}
+function updateIcon(){ document.querySelector(".toggle").innerText = mode==='light'?'🌙':'☀️'; }
+
+// التحكم بحجم الخط
+let fontSize = parseInt(localStorage.getItem("fontSize")) || 18;
+document.documentElement.style.setProperty("--fontSize", fontSize+"px");
+function changeFont(val){
+    fontSize += val;
+    if(fontSize<14) fontSize=14;
+    if(fontSize>30) fontSize=30;
+    document.documentElement.style.setProperty("--fontSize", fontSize+"px");
+    localStorage.setItem("fontSize", fontSize);
+}
+
+// زر الرجوع للقائمة
+function goBack(){
+    window.location.href = "index.html"; // غيّر هذا الرابط إلى صفحة القائمة الرئيسية
+}
+</script>
+
+</body>
+</html>

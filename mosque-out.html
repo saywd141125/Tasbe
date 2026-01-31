@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>دعاء خروج من المسجد</title>
+<style>
+* { box-sizing:border-box; transition:0.3s; }
+body { margin:0; min-height:100vh; font-family:'Segoe UI',Tahoma,sans-serif; display:flex; justify-content:center; align-items:center; background: linear-gradient(145deg,#f9f9f9,#c8e6c9); }
+body.dark { background: linear-gradient(145deg,#0f2027,#203a43); color:#e0e0e0; }
+.card { background:#fff; width:95%; max-width:550px; padding:25px; border-radius:28px; box-shadow:0 20px 50px rgba(0,0,0,0.25); position:relative; }
+body.dark .card { background:#1c1c1c; color:#e0e0e0; }
+.top { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; }
+.toggle, .back-btn-top { font-size:22px; cursor:pointer; }
+.top-buttons { display:flex; align-items:center; gap:12px; }
+.title { text-align:center; font-size:24px; font-weight:bold; margin-bottom:18px; color:#2e7d32; }
+.content { font-size: var(--fontSize,18px); line-height:2; padding:15px; max-height:65vh; overflow-y:auto; border-radius:18px; background: linear-gradient(120deg,#e0f7fa,#ffffff); color:#333; text-align:right; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); }
+body.dark .content { background: linear-gradient(120deg,#203a43,#0f2027); color:#e0e0e0; }
+.controls { display:flex; gap:10px; margin-top:15px; justify-content:center; }
+.controls button { padding:10px 16px; border-radius:14px; border:none; cursor:pointer; background:#2e7d32; color:#fff; font-size:16px; font-weight:bold; box-shadow:0 4px 8px rgba(0,0,0,0.2); transition:0.2s; }
+.controls button:hover { background:#1b5e20; }
+.back-btn-top { padding:8px 16px; border-radius:20px; border:none; background:#ff9800; color:#fff; font-size:16px; font-weight:bold; box-shadow:0 4px 8px rgba(0,0,0,0.25); transition:0.3s; }
+.back-btn-top:hover { background:#f57c00; }
+</style>
+</head>
+<body class="light">
+
+<div class="card">
+
+  <div class="top">
+    <h2>دعاء خروج من المسجد</h2>
+    <div class="top-buttons">
+      <button class="back-btn-top" onclick="goBack()">⬅️ القائمة الرئيسية</button>
+      <div class="toggle" onclick="toggleMode()">🌙</div>
+    </div>
+  </div>
+
+  <div class="title">📖 دعاء خروج من المسجد</div>
+  
+  <div id="content" class="content">
+    <p>بسم الله، اللهم إني أسألك من فضلك.</p>
+    <p>اللهم اجعل ما خرجت منه خيرا لي، وبارك لي فيه.</p>
+    <p>اللهم اجعلني ممن يذكرك دائماً ويحفظون حدودك، واغفر لي ذنوبي.</p>
+    <p>اللهم اجعل خروجي من المسجد مباركًا، وأعد عليّ بالخير في كل خطوة.</p>
+    <p>اللهم اجعلني من عبادك الصالحين، ووفقني لطاعتك في كل وقت.</p>
+  </div>
+
+  <div class="controls">
+    <button onclick="changeFont(1)">A+</button>
+    <button onclick="changeFont(-1)">A-</button>
+  </div>
+
+</div>
+
+<script>
+// الوضع الليلي
+let mode = localStorage.getItem("mode") || "light";
+document.body.className = mode;
+updateIcon();
+
+function toggleMode(){
+    mode = mode === 'light' ? 'dark' : 'light';
+    document.body.className = mode;
+    localStorage.setItem("mode", mode);
+    updateIcon();
+}
+function updateIcon(){ document.querySelector(".toggle").innerText = mode==='light'?'🌙':'☀️'; }
+
+// تكبير وتصغير الخط
+let fontSize = parseInt(localStorage.getItem("fontSize")) || 18;
+document.documentElement.style.setProperty("--fontSize", fontSize + "px");
+function changeFont(val){
+    fontSize += val;
+    if(fontSize < 14) fontSize = 14;
+    if(fontSize > 30) fontSize = 30;
+    document.documentElement.style.setProperty("--fontSize", fontSize + "px");
+    localStorage.setItem("fontSize", fontSize);
+}
+
+// زر الرجوع للقائمة الرئيسية
+function goBack(){
+    window.location.href = "index.html"; // ضع هنا رابط القائمة الرئيسية للقرآن والتسبيح
+}
+</script>
+
+</body>
+</html>

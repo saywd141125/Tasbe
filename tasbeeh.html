@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>القائمة الرئيسية</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+.menu-card {
+    background: #ffffff;
+    width: 92%;
+    max-width: 380px;
+    padding: 30px 25px;
+    border-radius: 28px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+    animation: fadeIn 0.8s ease;
+}
+
+.menu-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #1b5e20;
+    margin-bottom: 25px;
+}
+
+.menu-btn {
+    width: 100%;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    font-size: 18px;
+    border-radius: 18px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #1b5e20, #43a047);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+.menu-btn span {
+    font-size: 20px;
+}
+
+.menu-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #666;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu-card">
+    <div class="menu-title">📿 تطبيق الأذكار</div>
+
+    <button class="menu-btn" onclick="goTasbeeh()">
+        <span>📿</span> تسبيح
+    </button>
+
+    <button class="menu-btn" onclick="goQuran()">
+        <span>📖</span> قرآن كريم
+    </button>
+
+    <button class="menu-btn" onclick="goRuqya()">
+        <span>🤲</span> رقية شرعية
+    </button>
+
+    <button class="menu-btn" onclick="goTravel()">
+        <span>✈️</span> دعاء السفر
+    </button>
+
+    <button class="menu-btn" onclick="goMosqueIn()">
+        <span>🕌</span> دعاء دخول المسجد
+    </button>
+
+    <button class="menu-btn" onclick="goMosqueOut()">
+        <span>🚪</span> دعاء الخروج من المسجد
+    </button>
+
+    <button class="menu-btn" onclick="goSuccess()">
+        <span>🎯</span> دعاء للنجاح
+    </button>
+
+    <div class="footer">
+        Eng: Sayed Hussein
+    </div>
+</div>
+
+<script>
+function goTasbeeh() {
+    window.location.href = "tasbeeh-page.html";
+}
+
+function goQuran() {
+    window.location.href = "quran.html";
+}
+
+function goRuqya() {
+    window.location.href = "ruqya.html";
+}
+
+function goTravel() {
+    window.location.href = "travel-dua.html";
+}
+
+function goMosqueIn() {
+    window.location.href = "mosque-in.html";
+}
+
+function goMosqueOut() {
+    window.location.href = "mosque-out.html";
+}
+
+function goSuccess() {
+    window.location.href = "success-dua.html";
+}
+</script>
+
+</body>
+</html>

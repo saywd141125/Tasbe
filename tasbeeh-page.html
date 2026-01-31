@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>التسبيح</title>
+
+<style>
+* { box-sizing: border-box; transition: 0.3s; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* نهاري */
+body.light {
+    background: linear-gradient(135deg, #c8e6c9, #81c784);
+}
+
+/* ليلي */
+body.dark {
+    background: linear-gradient(135deg, #0f2027, #203a43);
+}
+
+.card {
+    background: #fff;
+    width: 95%;
+    max-width: 430px;
+    padding: 22px;
+    border-radius: 28px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+}
+
+body.dark .card {
+    background: #121212;
+    color: #e0e0e0;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.toggle {
+    font-size: 22px;
+    cursor: pointer;
+}
+
+h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+/* الذكر */
+.zekr-box {
+    background: rgba(0,0,0,0.06);
+    padding: 15px;
+    border-radius: 18px;
+    margin-top: 15px;
+}
+
+body.dark .zekr-box {
+    background: rgba(255,255,255,0.08);
+}
+
+.zekr-title {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: right;
+}
+
+.count {
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.cycles {
+    font-size: 14px;
+    text-align: center;
+    opacity: 0.8;
+    margin-bottom: 10px;
+}
+
+/* الأزرار */
+.buttons {
+    display: flex;
+    gap: 8px;
+}
+
+button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #fff;
+}
+
+.tasbeeh { background: #2e7d32; }
+.reset   { background: #f9a825; }
+.delete  { background: #c62828; }
+
+/* إضافة ذكر */
+.add-btn {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 18px;
+    background: #1976d2;
+    color: #fff;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+}
+
+/* رجوع */
+.back-bottom {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 16px;
+    background: #455a64;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+</style>
+</head>
+
+<body class="light">
+
+<div class="card">
+
+    <div class="top">
+        <h2>📿 التسبيح</h2>
+        <div class="toggle" onclick="toggleMode()">🌙</div>
+    </div>
+
+    <div id="zekrList"></div>
+
+    <button class="add-btn" onclick="addZekr()">➕ إضافة ذكر</button>
+    <button class="back-bottom" onclick="goBack()">⬅️ الرجوع للقائمة</button>
+
+</div>
+
+<script>
+/* الوضع */
+let mode = localStorage.getItem("mode") || "light";
+document.body.className = mode;
+updateIcon();
+
+/* بيانات الأذكار */
+let zekrData = JSON.parse(localStorage.getItem("zekrData")) || [
+    { name: "سبحان الله", count: 0, cycles: 0 },
+    { name: "الحمد لله", count: 0, cycles: 0 },
+    { name: "الله أكبر", count: 0, cycles: 0 }
+];
+
+function render() {
+    let list = document.getElementById("zekrList");
+    list.innerHTML = "";
+
+    zekrData.forEach((z, i) => {
+        list.innerHTML += `
+        <div class="zekr-box">
+            <div class="zekr-title">${z.name}</div>
+            <div class="count">${z.count} / 99</div>
+            <div class="cycles">عدد الدورات: ${z.cycles}</div>
+            <div class="buttons">
+                <button class="tasbeeh" onclick="tasbeeh(${i})">تسبيح</button>
+                <button class="reset" onclick="resetZekr(${i})">إعادة</button>
+                <button class="delete" onclick="deleteZekr(${i})">حذف</button>
+            </div>
+        </div>`;
+    });
+
+    localStorage.setItem("zekrData", JSON.stringify(zekrData));
+}
+
+function tasbeeh(i) {
+    zekrData[i].count++;
+    if (zekrData[i].count === 99) {
+        zekrData[i].cycles++;
+        zekrData[i].count = 0;
+    }
+    render();
+}
+
+function resetZekr(i) {
+    zekrData[i].count = 0;
+    render();
+}
+
+function deleteZekr(i) {
+    if (confirm("هل تريد حذف هذا الذكر نهائيًا؟")) {
+        zekrData.splice(i, 1);
+        render();
+    }
+}
+
+function addZekr() {
+    let name = prompt("اكتب الذكر الجديد:");
+    if (name) {
+        zekrData.push({ name, count: 0, cycles: 0 });
+        render();
+    }
+}
+
+/* رجوع */
+function goBack() {
+    window.location.href = "tasbeeh.html";
+}
+
+/* وضع ليلي */
+function toggleMode() {
+    mode = mode === "light" ? "dark" : "light";
+    document.body.className = mode;
+    localStorage.setItem("mode", mode);
+    updateIcon();
+}
+
+function updateIcon() {
+    document.querySelector(".toggle").innerText =
+        mode === "light" ? "🌙" : "☀️";
+}
+
+render();
+</script>
+
+</body>
+</html>

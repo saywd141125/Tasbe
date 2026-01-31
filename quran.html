@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>القرآن الكريم</title>
+<style>
+* { box-sizing:border-box; transition:0.3s; }
+body { margin:0; min-height:100vh; font-family:'Segoe UI',Tahoma,sans-serif; display:flex; justify-content:center; align-items:center; }
+body.light { background: linear-gradient(135deg,#e8f5e9,#81c784); }
+body.dark { background: linear-gradient(135deg,#0f2027,#203a43); }
+.card { background:#fff; width:95%; max-width:500px; padding:22px; border-radius:28px; box-shadow:0 25px 60px rgba(0,0,0,0.4); position:relative;}
+body.dark .card { background:#121212; color:#e0e0e0;}
+.top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.toggle, .back-btn-top { font-size:22px; cursor:pointer; }
+.top-buttons { display:flex; align-items:center; gap:10px; }
+.search { width:100%; margin:12px 0; padding:10px; border-radius:12px; border:1px solid #ccc; font-size:14px; }
+.surah { background: rgba(0,0,0,0.06); padding:12px; border-radius:14px; margin-top:8px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; position:relative; }
+body.dark .surah { background: rgba(255,255,255,0.08); }
+.surah-circle { width:20px; height:20px; border-radius:50%; border:2px solid #2e7d32; display:flex; align-items:center; justify-content:center; font-size:14px; cursor:pointer; margin:2px; }
+.surah-circle.checked { background:#2e7d32; color:#fff; }
+.surah-name { flex:1; margin-left:8px; text-align:right; }
+.surah-title { text-align:center; font-size:22px; font-weight:bold; margin:12px 0; }
+.ayah-box { margin-top:14px; background: rgba(0,0,0,0.05); padding:16px; border-radius:18px; line-height:2.1; font-size: var(--fontSize,18px); white-space: pre-wrap; max-height:60vh; overflow-y:auto; }
+body.dark .ayah-box { background: rgba(255,255,255,0.07); }
+.controls { display:flex; gap:8px; margin-top:12px; }
+.controls button { flex:1; padding:10px; border-radius:12px; border:none; cursor:pointer; background:#2e7d32; color:#fff; }
+.ayah-row { margin-bottom:4px; }
+.ayah-number { font-weight:bold; margin-left:6px; }
+.ayah-circles { display:flex; flex-wrap:wrap; margin-top:10px; }
+.back-btn { width:auto; padding:6px 12px; border-radius:12px; border:none; background:#455a64; color:#fff; cursor:pointer; font-size:16px; }
+</style>
+</head>
+<body class="light">
+
+<div class="card">
+
+  <div class="top">
+    <h2>📖 القرآن الكريم</h2>
+    <div class="top-buttons">
+      <button class="back-btn back-btn-top" onclick="showList()" style="display:none;">⬅️ رجوع للقائمة</button>
+      <div class="toggle" onclick="toggleMode()">🌙</div>
+    </div>
+  </div>
+
+  <input id="searchInput" class="search" placeholder="🔍 ابحث باسم السورة" oninput="searchSurah(this.value)">
+
+  <!-- قائمة السور -->
+  <div id="surahList"></div>
+
+  <!-- اسم السورة عند عرضها -->
+  <div id="surahTitle" class="surah-title" style="display:none;"></div>
+
+  <!-- عرض السورة -->
+  <div id="ayahBox" class="ayah-box" style="display:none;"></div>
+
+  <div class="controls" id="fontControls" style="display:none;">
+    <button onclick="changeFont(1)">A+</button>
+    <button onclick="changeFont(-1)">A-</button>
+  </div>
+
+</div>
+
+<script>
+// الوضع الليلي
+let mode = localStorage.getItem("mode") || "light";
+document.body.className = mode;
+updateIcon();
+
+// التحكم بالخط
+let fontSize = parseInt(localStorage.getItem("fontSize")) || 18;
+document.documentElement.style.setProperty("--fontSize", fontSize + "px");
+function changeFont(val){
+    fontSize+=val; 
+    if(fontSize<14) fontSize=14; 
+    if(fontSize>30) fontSize=30; 
+    document.documentElement.style.setProperty("--fontSize",fontSize+"px"); 
+    localStorage.setItem("fontSize",fontSize); 
+}
+
+// الوضع الليلي
+function toggleMode(){ 
+    mode=mode==='light'?'dark':'light'; 
+    document.body.className=mode; 
+    localStorage.setItem("mode",mode); 
+    updateIcon(); 
+}
+function updateIcon(){ document.querySelector(".toggle").innerText = mode==='light'?'🌙':'☀️'; }
+
+// السور
+let surahs = [];
+let readStatus = JSON.parse(localStorage.getItem("readStatus"))||{}; 
+let lastReadCircles = JSON.parse(localStorage.getItem("lastReadCircles"))||{}; 
+
+fetch("https://api.alquran.cloud/v1/surah")
+.then(res=>res.json())
+.then(data=>{
+    surahs=data.data;
+    renderSurahs(surahs);
+    let last=localStorage.getItem("lastSurah");
+    if(last) loadSurah(last);
+});
+
+// عرض قائمة السور
+function renderSurahs(list){
+    const box=document.getElementById("surahList");
+    box.innerHTML="";
+    list.forEach(s=>{
+        const surahDiv=document.createElement("div");
+        surahDiv.className="surah";
+        const nameDiv=document.createElement("div");
+        nameDiv.className="surah-name";
+        nameDiv.innerText=`${s.number} - ${s.name}`;
+        const circle=document.createElement("div");
+        circle.className="surah-circle";
+        if(readStatus[s.number]){ circle.classList.add("checked"); circle.innerText="✔️"; }
+        circle.onclick=(e)=>{ 
+            e.stopPropagation(); 
+            readStatus[s.number]=!readStatus[s.number]; 
+            localStorage.setItem("readStatus",JSON.stringify(readStatus)); 
+            renderSurahs(surahs); 
+        };
+        surahDiv.appendChild(nameDiv);
+        surahDiv.appendChild(circle);
+        surahDiv.onclick=()=> loadSurah(s.number);
+        box.appendChild(surahDiv);
+    });
+
+    document.getElementById("searchInput").style.display="block";        
+    document.getElementById("ayahBox").style.display="none";        
+    document.getElementById("fontControls").style.display="none";        
+    document.querySelector(".back-btn-top").style.display="none";        
+    document.getElementById("surahTitle").style.display="none";        
+}
+
+// البحث
+function searchSurah(text){       
+    const filtered=surahs.filter(s=>s.name.includes(text));       
+    renderSurahs(filtered);       
+}
+
+// تحميل السورة مع ترقيم الآيات ودوائر كل 5 آيات
+function loadSurah(num){
+    fetch(`https://api.alquran.cloud/v1/surah/${num}/ar`)
+    .then(res=>res.json())
+    .then(data=>{
+        const box=document.getElementById("ayahBox");
+        box.innerHTML="";
+        box.style.display="block";
+
+        document.getElementById("surahList").style.display="none";
+        document.getElementById("searchInput").style.display="none";
+        document.getElementById("fontControls").style.display="flex";
+        document.querySelector(".back-btn-top").style.display="inline-block";
+
+        const title=document.getElementById("surahTitle");
+        title.innerText=`${data.data.englishName} - ${data.data.name}`;
+        title.style.display="block";
+
+        const ayahs=data.data.ayahs;
+        const total=ayahs.length;
+
+        // عرض كل آية مع الترقيم
+        ayahs.forEach((a,index)=>{
+            const row=document.createElement("div");
+            row.className="ayah-row";
+            const numSpan=document.createElement("span");
+            numSpan.className="ayah-number";
+            numSpan.innerText=`(${index+1}) `;
+            const textSpan=document.createElement("span");
+            textSpan.innerText=a.text;
+            row.appendChild(numSpan);
+            row.appendChild(textSpan);
+            box.appendChild(row);
+        });
+
+        // دوائر كل 5 آيات
+        const circlesContainer=document.createElement("div");
+        circlesContainer.className="ayah-circles";
+        const blocks=Math.ceil(total/5);
+        for(let i=0;i<blocks;i++){
+            const circle=document.createElement("div");
+            circle.className="surah-circle";
+            if(lastReadCircles[num] && lastReadCircles[num].includes(i)){ 
+                circle.classList.add("checked"); 
+                circle.innerText="✔️"; 
+            }
+            circle.onclick=()=>{
+                if(!lastReadCircles[num]) lastReadCircles[num]=[];
+                if(lastReadCircles[num].includes(i)){
+                    lastReadCircles[num] = lastReadCircles[num].filter(x=>x!==i);
+                    circle.classList.remove("checked");
+                    circle.innerText="";
+                } else {
+                    lastReadCircles[num].push(i);
+                    circle.classList.add("checked");
+                    circle.innerText="✔️";
+                }
+                localStorage.setItem("lastReadCircles",JSON.stringify(lastReadCircles));
+            };
+            circlesContainer.appendChild(circle);
+        }
+        box.appendChild(circlesContainer);
+    });
+}
+
+// العودة للقائمة
+function showList(){
+    document.getElementById("ayahBox").style.display="none";
+    document.getElementById("surahList").style.display="block";
+    document.getElementById("searchInput").style.display="block";
+    document.getElementById("fontControls").style.display="none";
+    document.querySelector(".back-btn-top").style.display="none";
+    document.getElementById("surahTitle").style.display="none";
+}
+</script>
+
+</body>
+</html>

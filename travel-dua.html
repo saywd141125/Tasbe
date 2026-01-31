@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>دعاء السفر</title>
+<style>
+* { box-sizing:border-box; transition:0.3s; }
+body { margin:0; min-height:100vh; font-family:'Segoe UI',Tahoma,sans-serif; display:flex; justify-content:center; align-items:center; background: linear-gradient(135deg,#e0f7fa,#80deea); }
+body.dark { background: linear-gradient(135deg,#0f2027,#203a43); color:#e0e0e0; }
+
+.card { background: #ffffffcc; width:90%; max-width:700px; padding:30px; border-radius:25px; box-shadow:0 25px 60px rgba(0,0,0,0.3); position:relative; overflow:hidden; }
+body.dark .card { background: #121212cc; color:#e0e0e0; }
+
+.top { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+.toggle, .back-btn-top { font-size:24px; cursor:pointer; }
+.top-buttons { display:flex; align-items:center; gap:15px; }
+
+.title { text-align:center; font-size:28px; font-weight:bold; margin-bottom:20px; color:#006064; }
+body.dark .title { color:#00bcd4; }
+
+.ayah-box { background: rgba(0,150,136,0.05); padding:20px; border-radius:20px; line-height:2.2; font-size: var(--fontSize,20px); white-space: pre-wrap; max-height:70vh; overflow-y:auto; text-align:right; color:#004d40; }
+body.dark .ayah-box { background: rgba(0,150,136,0.12); color:#80deea; }
+
+.controls { display:flex; gap:12px; margin-top:15px; }
+.controls button { flex:1; padding:12px; border-radius:14px; border:none; cursor:pointer; background:#00796b; color:#fff; font-size:18px; font-weight:bold; box-shadow:0 4px 8px rgba(0,0,0,0.2); }
+.controls button:hover { background:#004d40; }
+
+.back-btn-top { background:#00695c; color:#fff; padding:8px 16px; border-radius:14px; font-weight:bold; box-shadow:0 4px 8px rgba(0,0,0,0.2); }
+.back-btn-top:hover { background:#004d40; }
+</style>
+</head>
+<body class="light">
+
+<div class="card">
+
+  <div class="top">
+    <h2>🧳 دعاء السفر</h2>
+    <div class="top-buttons">
+      <button class="back-btn-top" onclick="goBack()">⬅️ الرجوع للقائمة</button>
+      <div class="toggle" onclick="toggleMode()">🌙</div>
+    </div>
+  </div>
+
+  <div class="title">دعاء السفر الكامل</div>
+
+  <div id="duaBox" class="ayah-box">
+بِسْمِ اللهِ تَوَكَّلْتُ عَلَى اللهِ، لا حَوْلَ وَلا قُوَّةَ إِلا بِاللهِ.
+
+اللّهُمَّ إِنّا نَسْأَلُكَ فِي سَفَرِنَا هذَا البِرَّ وَالتَّقْوَى، وَمِنَ العَمَلِ مَا تَرْضَى، اللّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هذَا وَاطْوِ عَنَّا بُعْدَهُ، اللّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ وَالخَلِيفَةُ فِي الأَهْلِ، اللّهُمَّ إِنّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ المَنْظَرِ، وَسُوءِ المُنْقَلَبِ فِي المالِ وَالأَهْلِ وَالوَلَدِ.
+
+اللّهُمَّ اجعلنا من الّذين تحبّهم ورضيت عنهم، واحفظنا برحمتك، واغفر لنا ذنوبنا، ووفقنا لما تحبّه وترضاه.
+  </div>
+
+  <div class="controls">
+    <button onclick="changeFont(1)">A+</button>
+    <button onclick="changeFont(-1)">A-</button>
+  </div>
+
+</div>
+
+<script>
+// الوضع الليلي
+let mode = localStorage.getItem("mode") || "light";
+document.body.className = mode;
+updateIcon();
+
+// التحكم بالخط
+let fontSize = parseInt(localStorage.getItem("fontSize")) || 20;
+document.documentElement.style.setProperty("--fontSize", fontSize + "px");
+function changeFont(val){
+    fontSize+=val; 
+    if(fontSize<16) fontSize=16; 
+    if(fontSize>40) fontSize=40; 
+    document.documentElement.style.setProperty("--fontSize",fontSize+"px"); 
+    localStorage.setItem("fontSize",fontSize); 
+}
+
+// الوضع الليلي
+function toggleMode(){ 
+    mode=mode==='light'?'dark':'light'; 
+    document.body.className=mode; 
+    localStorage.setItem("mode",mode); 
+    updateIcon(); 
+}
+function updateIcon(){ document.querySelector(".toggle").innerText = mode==='light'?'🌙':'☀️'; }
+
+// زر الرجوع للقائمة الرئيسية
+function goBack(){
+    window.location.href = "index.html"; // ضع هنا رابط الصفحة الرئيسية للقائمة
+}
+</script>
+
+</body>
+</html>
